@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#183c32">
+  <meta name="description" content="语林 LingoWoods 是为中文母语孩子设计的中文、英文、荷兰语和瑞典语分级阅读 App。听故事、点词语、做阅读理解，在 iPad 和 iPhone 上慢慢读。">
+  <title>语林 LingoWoods · 四语分级阅读</title>
+  <link rel="icon" href="assets/lingowoods-mark.png" type="image/png">
+  <link rel="stylesheet" href="site.css?v=20261202-dialogue-audio">
+  <script src="site.js?v=20261202-open-features" defer></script>
+  <script src="experience.js?v=20261202-open-features" defer></script>
+  <script src="ipad-demo.js?v=20261202-dialogue-audio" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="top wrap">
+    <a class="brand" href="#" aria-label="语林 LingoWoods 首页">
+      <img src="assets/lingowoods-mark.png" alt="" width="64" height="64">
+      <span><strong>语林</strong><small lang="en">LingoWoods</small></span>
+    </a>
+    <nav aria-label="页面导航">
+      <a href="#experience">功能</a>
+      <a href="#editions">版本</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <h1 id="hero-title">从一个故事<br>读进四种语言</h1>
+        <p class="intro">为中文母语孩子准备的 900 篇分级故事，涵盖中文、英文、荷兰语和瑞典语。</p>
+        <p class="intro"><strong>AI 陪读</strong>能讲解生词和故事。实时语音版还会顺着故事主动追问。</p>
+        <div class="hero-actions">
+          <a class="button" href="#sample">试读一段</a>
+          <p class="hero-release">敬请期待</p>
+        </div>
+      </div>
+      <div class="hero-art">
+        <img src="assets/woodland-reading-girl.webp"
+             srcset="assets/woodland-reading-girl-small.webp 720w, assets/woodland-reading-girl.webp 1448w"
+             sizes="(max-width: 40rem) calc(100vw - 2rem), (max-width: 83rem) 49vw, 625px"
+             alt="一个女孩在阳光下的桦树林里读书，一只小狐狸凑在旁边。"
+             fetchpriority="high" width="1448" height="1086">
+      </div>
+    </section>
+
+    <section class="sample-section wrap" id="sample" aria-labelledby="sample-title">
+      <div class="sample-heading">
+        <p class="eyebrow"><span aria-hidden="true"></span> 故事试听</p>
+        <h2 id="sample-title">选一种语言，听一段故事</h2>
+        <p>四种语言各有一篇故事可以试听。听完以后，试着回答一道题。</p>
+      </div>
+      <div class="demo">
+        <div class="demo-main">
+          <div class="tabs" role="tablist" aria-label="试听语言">
+            <button type="button" role="tab" id="tab-zh" aria-selected="true" aria-controls="story-panel" data-lang="zh">中文</button>
+            <button type="button" role="tab" id="tab-en" aria-selected="false" aria-controls="story-panel" data-lang="en" tabindex="-1" lang="en">English</button>
+            <button type="button" role="tab" id="tab-nl" aria-selected="false" aria-controls="story-panel" data-lang="nl" tabindex="-1" lang="nl">Nederlands</button>
+            <button type="button" role="tab" id="tab-sv" aria-selected="false" aria-controls="story-panel" data-lang="sv" tabindex="-1" lang="sv">Svenska</button>
+          </div>
+          <div id="story-panel" class="demo-story" role="tabpanel" aria-labelledby="tab-zh">
+            <h3 id="story-title">买椟还珠</h3>
+            <p id="story-excerpt" class="excerpt">商人正要把匣子包起来，客人却请他等一等。客人掀开盖子，轻轻取出珍珠，放回商人的掌心。</p>
+            <details id="gloss" class="gloss" hidden>
+              <summary>看中文意思</summary>
+              <p id="translation"></p>
+            </details>
+            <audio id="audio" controls preload="metadata" src="assets/preview-zh.m4a" aria-label="中文故事朗读"></audio>
+          </div>
+        </div>
+        <form class="demo-quiz" id="demo-quiz">
+          <button type="button" class="quiz-control quiz-chinese" id="quiz-chinese" aria-expanded="false" aria-controls="question-zh option-zh-1 option-zh-2 option-zh-3" hidden>看中文</button>
+          <div class="quiz-question">
+            <p><strong id="question">客人从匣子里取出了什么？</strong><span class="quiz-translation" id="question-zh" hidden></span></p>
+            <button type="button" class="quiz-control quiz-sound" data-quiz-read="0" aria-label="听题目发音" aria-pressed="false"><span class="speaker-icon" aria-hidden="true"></span></button>
+          </div>
+          <fieldset aria-labelledby="question">
+            <div class="quiz-option">
+              <label><input type="radio" name="answer" value="0" required><span><span class="option-text">一颗珍珠</span><span class="quiz-translation" id="option-zh-1" hidden></span></span></label>
+              <button type="button" class="quiz-control quiz-sound" data-quiz-read="1" aria-label="听选项 1 发音" aria-pressed="false"><span class="speaker-icon" aria-hidden="true"></span></button>
+            </div>
+            <div class="quiz-option">
+              <label><input type="radio" name="answer" value="1"><span><span class="option-text">一片叶子</span><span class="quiz-translation" id="option-zh-2" hidden></span></span></label>
+              <button type="button" class="quiz-control quiz-sound" data-quiz-read="2" aria-label="听选项 2 发音" aria-pressed="false"><span class="speaker-icon" aria-hidden="true"></span></button>
+            </div>
+            <div class="quiz-option">
+              <label><input type="radio" name="answer" value="2"><span><span class="option-text">一枚戒指</span><span class="quiz-translation" id="option-zh-3" hidden></span></span></label>
+              <button type="button" class="quiz-control quiz-sound" data-quiz-read="3" aria-label="听选项 3 发音" aria-pressed="false"><span class="speaker-icon" aria-hidden="true"></span></button>
+            </div>
+          </fieldset>
+          <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
+          <p class="quiz-audio-error" id="quiz-audio-error" aria-live="polite"></p>
+          <audio id="quiz-audio" preload="none" hidden></audio>
+        </form>
+      </div>
+    </section>
+
+    <section class="experience-section" id="practice" aria-labelledby="experience-title">
+      <div class="wrap">
+        <p class="eyebrow"><span aria-hidden="true"></span> 试试语林的学习功能</p>
+        <h2 id="experience-title">读懂一篇，收藏几个词</h2>
+        <p class="experience-intro">跟着《池塘里的月亮》试一遍语林的阅读功能。点一句听发音，遇到生词就收进词本，最后答一道题，让阅读花园开一朵花。</p>
+        <div class="experience-board">
+          <div class="experience-cover">
+            <div class="pond-art" aria-hidden="true"><i></i><b></b></div>
+            <div class="experience-story">
+              <p>英文 · 经典故事</p>
+              <h3 lang="en">The Moon<br>in the Pond</h3>
+              <p>池塘里的月亮</p>
+            </div>
+          </div>
+          <div class="experience-stage">
+            <div id="experience-read" class="experience-panel">
+              <div class="experience-heading">
+                <h3>逐句听读</h3>
+                <button class="experience-chip" id="experience-translation" type="button" aria-pressed="false">显示中文</button>
+              </div>
+              <p class="experience-help">点蓝绿色的词，就能查看意思。</p>
+              <ol class="experience-lines">
+                <li>
+                  <button class="experience-play" type="button" aria-label="听第 1 句" aria-pressed="false" data-line="9"><span aria-hidden="true">▶</span></button>
+                  <div><p lang="en">That evening, people with <button class="experience-word" aria-pressed="false" type="button" data-word="rakes">rakes</button> crowded round a village pond.</p><p class="experience-translation" hidden>那天傍晚，一群人拿着耙子挤在村里的池塘边。</p></div>
+                </li>
+                <li>
+                  <button class="experience-play" type="button" aria-label="听第 2 句" aria-pressed="false" data-line="10"><span aria-hidden="true">▶</span></button>
+                  <div><p lang="en">They thought the moon had fallen into the water.</p><p class="experience-translation" hidden>他们以为月亮掉进了水里。</p></div>
+                </li>
+                <li>
+                  <button class="experience-play" type="button" aria-label="听第 3 句" aria-pressed="false" data-line="11"><span aria-hidden="true">▶</span></button>
+                  <div><p lang="en">The traveller picked up a <button class="experience-word" aria-pressed="false" type="button" data-word="pebble">pebble</button> and tossed it in.</p><p class="experience-translation" hidden>旅人捡起一颗小石子，把它扔进水里。</p></div>
+                </li>
+              </ol>
+              <div class="experience-definition" id="experience-definition" hidden>
+                <div><strong id="experience-term" lang="en"></strong><p id="experience-meaning"></p></div>
+                <button class="experience-chip" type="button" id="experience-save">加入生词本</button>
+              </div>
+              <p class="experience-status" id="experience-audio-error" role="status"></p>
+            </div>
+          </div>
+          <div class="experience-followup">
+            <div id="experience-words" class="experience-panel">
+              <h3>我的生词本</h3>
+              <p class="experience-help">复习刚刚收藏的词，认识了就标记为已掌握。</p>
+              <p class="experience-empty" id="experience-empty">点上方故事里的 <span lang="en">rakes</span> 或 <span lang="en">pebble</span>，就可以收藏到这里。</p>
+              <ul id="experience-word-list" class="experience-word-list" aria-label="收藏的词"></ul>
+            </div>
+            <div id="experience-garden" class="experience-panel">
+              <div class="experience-heading"><h3>阅读花园</h3><span class="experience-flower-count" id="experience-flower-count">0 朵花</span></div>
+              <p class="experience-help">在这次试读里，答对一道题，就能点亮一朵花。</p>
+              <form id="experience-question">
+                <fieldset>
+                  <legend lang="en">What did the traveller toss into the water?</legend>
+                  <label><input type="radio" name="pond-answer" value="leaf" required> <span lang="en">A leaf</span></label>
+                  <label><input type="radio" name="pond-answer" value="pebble"> <span lang="en">A pebble</span></label>
+                  <label><input type="radio" name="pond-answer" value="rake"> <span lang="en">A rake</span></label>
+                </fieldset>
+                <button class="button button-small" type="submit">核对答案</button>
+              </form>
+              <div id="experience-flower" class="experience-flower" aria-hidden="true" hidden>✿</div>
+              <p class="experience-status" id="experience-answer" role="status"></p>
+            </div>
+          </div>
+          <audio id="experience-audio" preload="none"></audio>
+          <p id="experience-save-status" class="sr-only" role="status"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="device-section" id="app" aria-label="语林 App 截图">
+      <div class="wrap device-gallery" id="app-screens">
+        <div class="device-stage">
+          <figure class="device-panel device-tablet">
+            <div class="device-frame">
+              <img class="device-display" src="assets/showcase/ipad-pro-reader.webp?v=story-covers" width="1652" height="1239" alt="iPad 横屏中的语林阅读页，英文句子下显示中文句意。" decoding="async">
+            </div>
+            <div class="ipad-demo-actions">
+              <button class="ipad-demo-button ipad-books-button" type="button" aria-haspopup="dialog" data-ipad-demo="shelf">‹ 书架</button>
+              <div class="ipad-ai-buttons">
+                <button class="ipad-demo-button" type="button" aria-haspopup="dialog" data-ipad-demo="ask">问 AI</button>
+                <button class="ipad-demo-button ipad-quiz-button" type="button" aria-haspopup="dialog" data-ipad-demo="quiz">AI 考考我</button>
+              </div>
+            </div>
+            <figcaption class="device-caption">iPad Pro · 双语阅读</figcaption>
+          </figure>
+          <figure class="device-panel device-phone">
+            <div class="device-frame">
+              <div class="phone-controls" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+              <img class="device-display" src="assets/showcase/iphone-18-pro-shelf.webp?v=story-covers" width="720" height="1566" alt="iPhone 上的语林故事书架，显示绘本封面和分级选项。" decoding="async">
+            </div>
+            <figcaption class="device-caption">iPhone 18 Pro · 故事书架</figcaption>
+          </figure>
+        </div>
+        <dialog class="ipad-demo-dialog" id="ipad-demo" aria-labelledby="ipad-shelf-title">
+          <div class="ipad-dialog-content">
+            <audio id="ipad-voice-audio" preload="none" hidden></audio>
+            <form method="dialog" class="ipad-dialog-close"><button type="submit" aria-label="关闭示例">×</button></form>
+            <section id="ipad-shelf" hidden>
+              <h3 id="ipad-shelf-title" tabindex="-1">故事书架</h3>
+              <p>选一本故事，打开对应的试读。</p>
+              <div class="ipad-shelf-grid">
+                <a href="?lang=zh#sample"><strong>买椟还珠</strong><small>中文</small></a>
+                <a href="?lang=en#sample"><strong lang="en">The Moon in the Pond</strong><small>English</small></a>
+                <a href="?lang=nl#sample"><strong lang="nl">De laatste broden van Franeker</strong><small>Nederlands</small></a>
+                <a href="?lang=sv#sample"><strong lang="sv">Blåbär i skogen</strong><small>Svenska</small></a>
+              </div>
+            </section>
+            <section id="ipad-ask" hidden>
+              <h3 id="ipad-ask-title" tabindex="-1">问 AI</h3>
+              <p>《池塘里的月亮》· 模拟对话 · 合成配音</p>
+              <dl class="ipad-conversation" aria-live="polite">
+                <div class="ipad-turn ipad-turn-child" data-start="0"><dt>孩子</dt><dd>他们为什么担心那把锤子？</dd></div>
+                <div class="ipad-turn ipad-turn-teacher" data-start="3.169" hidden><dt>AI 老师</dt><dd>锤子卡在门上方，他们怕它掉下来砸伤人。你还记得旅人怎么解决的吗？</dd></div>
+                <div class="ipad-turn ipad-turn-child" data-start="10.836" hidden><dt>孩子</dt><dd>他站上台阶，把锤子取了下来。</dd></div>
+                <div class="ipad-turn ipad-turn-teacher" data-start="14.73" hidden><dt>AI 老师</dt><dd>对，他把锤子移到了安全的地方。要是你先发现这把锤子，你会怎么提醒大家？</dd></div>
+                <div class="ipad-turn ipad-turn-child" data-start="22.828" hidden><dt>孩子</dt><dd>我会让大家别站在门口，再请大人来帮忙。</dd></div>
+                <div class="ipad-turn ipad-turn-teacher" data-start="27.619" hidden><dt>AI 老师</dt><dd>这个办法很好。你会先让大家离开危险的地方，再找人帮忙。</dd></div>
+              </dl>
+              <div class="ipad-dialog-actions">
+                <button class="button" type="button" data-ipad-listen="assets/dialogue/ask.mp3">
+                  <span class="speaker-icon" aria-hidden="true"></span><span data-ipad-listen-label>播放对话</span>
+                </button>
+                <button class="button ipad-dialog-next" type="button" data-ipad-next>继续对话</button>
+              </div>
+              <p class="ipad-dialog-status" role="status"></p>
+            </section>
+            <section id="ipad-quiz" hidden>
+              <h3 id="ipad-quiz-title" tabindex="-1">AI 考考我</h3>
+              <p>《池塘里的月亮》· 模拟对话 · 合成配音</p>
+              <dl class="ipad-conversation" aria-live="polite">
+                <div class="ipad-turn ipad-turn-teacher" data-start="0"><dt>AI 老师</dt><dd>我们来回想一下故事。那家人为什么一直盯着门上方的锤子？</dd></div>
+                <div class="ipad-turn ipad-turn-child" data-start="6.47" hidden><dt>孩子</dt><dd>因为锤子卡在门上了。</dd></div>
+                <div class="ipad-turn ipad-turn-teacher" data-start="9.731" hidden><dt>AI 老师</dt><dd>对，锤子卡住了。再想想第三句，他们担心锤子掉下来会发生什么？</dd></div>
+                <div class="ipad-turn ipad-turn-child" data-start="17.394" hidden><dt>孩子</dt><dd>可能会砸到人。</dd></div>
+                <div class="ipad-turn ipad-turn-teacher" data-start="19.825" hidden><dt>AI 老师</dt><dd>说得对。那旅人是怎么帮他们解决这个问题的？</dd></div>
+                <div class="ipad-turn ipad-turn-child" data-start="25.12" hidden><dt>孩子</dt><dd>他站上台阶，把锤子取了下来。</dd></div>
+                <div class="ipad-turn ipad-turn-teacher" data-start="29.014" hidden><dt>AI 老师</dt><dd>你把原因和解决办法都说清楚了。</dd></div>
+              </dl>
+              <div class="ipad-dialog-actions">
+                <button class="button" type="button" data-ipad-listen="assets/dialogue/quiz.mp3">
+                  <span class="speaker-icon" aria-hidden="true"></span><span data-ipad-listen-label>播放对话</span>
+                </button>
+                <button class="button ipad-dialog-next" type="button" data-ipad-next>继续对话</button>
+              </div>
+              <p class="ipad-dialog-status" role="status"></p>
+            </section>
+          </div>
+        </dialog>
+      </div>
+    </section>
+
+    <section class="feature-section" id="experience" aria-labelledby="features-title">
+      <div class="wrap">
+        <h2 id="features-title">从读懂到学会</h2>
+        <dl class="reading-features">
+          <div>
+            <dt><span class="feature-icon" aria-hidden="true"><span class="ui-icon ui-icon-shelf"></span></span>按难度选故事</dt>
+            <dd>从短句到经典故事。内置故事、朗读和练习可以离线使用。</dd>
+          </div>
+          <div>
+            <dt><span class="feature-icon" aria-hidden="true"><span class="ui-icon ui-icon-read"></span></span>听、读、查词</dt>
+            <dd>逐句播放，点词查义。中文可看拼音，外语可看中文。设备支持时，孩子还能自己读给语林听。</dd>
+          </div>
+          <div>
+            <dt><span class="feature-icon" aria-hidden="true"><span class="ui-icon ui-icon-quiz"></span></span>把生词和错题留下来</dt>
+            <dd>生词按语言收藏，错题可以重做。读完的故事会在阅读日历开一朵花。</dd>
+          </div>
+          <div>
+            <dt><span class="feature-icon" aria-hidden="true"><span class="ui-icon ui-icon-record"></span></span>家长可以整理和备份</dt>
+            <dd>查看学习记录、打印生词和错题、导入新故事。换设备时可用备份恢复。</dd>
+          </div>
+        </dl>
+
+      </div>
+    </section>
+
+    <section class="edition-section" id="editions" aria-labelledby="edition-title">
+      <div class="wrap">
+        <h2 id="edition-title">两种 AI 陪读方式</h2>
+        <p class="edition-intro">以瑞典语故事<a href="?lang=sv#sample">《森林里的蓝莓》</a>为例。</p>
+        <div class="editions">
+          <article class="edition-card edition-lite">
+            <header><h3>语林 <span lang="en">Lite</span></h3><span class="edition-price">免费</span></header>
+            <p>适合查词和问故事。语音问答计划先把孩子的问题转成文字，再用文字模型回答，最后读出答案。</p>
+            <figure class="voice-example">
+              <figcaption>语音问答示例</figcaption>
+              <dl>
+                <div><dt>孩子</dt><dd>Alva 去森林做什么？</dd></div>
+                <div><dt>语林</dt><dd>她去摘蓝莓。故事里的 <span lang="sv">plocka blåbär</span> 就是「摘蓝莓」。</dd></div>
+              </dl>
+            </figure>
+          </article>
+          <article class="edition-card edition-live">
+            <header><h3>语林实时语音版</h3></header>
+            <p>AI 老师听孩子说话，用语音回答，也会顺着故事主动追问，带孩子回想读过的细节。</p>
+            <figure class="voice-example">
+              <figcaption>实时对话示例</figcaption>
+              <dl>
+                <div><dt>孩子</dt><dd>Alva 去森林做什么？</dd></div>
+                <div><dt>AI 老师</dt><dd>她去摘蓝莓。你还记得她带了什么吗？</dd></div>
+                <div><dt>孩子</dt><dd>一个小桶！</dd></div>
+                <div><dt>AI 老师</dt><dd>对！瑞典语里「一个小桶」是 <span lang="sv">en liten hink</span>。</dd></div>
+              </dl>
+            </figure>
+            <p class="edition-status">实时语音对话正在测试。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer wrap">
+    <a class="brand" href="#" aria-label="返回语林首页">
+      <img src="assets/lingowoods-mark.png" alt="" width="60" height="60" loading="lazy">
+      <span><strong>语林</strong><small lang="en">LingoWoods</small></span>
+    </a>
+    <p>支持 iOS 17 和 iPadOS 17 及以上。</p>
+  </footer>
+</body>
+</html>
