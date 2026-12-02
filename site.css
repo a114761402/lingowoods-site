@@ -54,7 +54,8 @@ nav a:not(:hover) { text-decoration-color: transparent; }
 .hero-art { position: relative; overflow: hidden; border-radius: 1.45rem; background: var(--mist); box-shadow: 0 1.15rem 2.5rem #2142351a; transform-origin: 60% 70%; animation: enter .8s .08s ease both; }
 .hero-art img { width: 100%; aspect-ratio: 1.24; height: auto; object-fit: cover; }
 .device-section { padding-block: 0 clamp(2.7rem, 6vw, 5rem); background: #e8edde; }
-.device-section-title { margin-block-end: clamp(1.1rem, 3vw, 2rem); }
+.device-section-header { margin-block-end: clamp(1.1rem, 3vw, 2rem); }
+.device-section-header p { margin-block-start: .45rem; color: var(--muted); }
 .device-gallery { padding: clamp(1rem, 3.3vw, 2.8rem); border: 1px solid var(--line); border-radius: 1.55rem; background: linear-gradient(165deg, #f8faf2, #dce8dc); }
 .device-stage { display: grid; grid-template-columns: minmax(0, 2.72764fr) minmax(0, 1fr); align-items: start; gap: clamp(1.2rem, 3.3vw, 3rem); }
 .device-panel { display: grid; gap: .65rem; min-width: 0; }
