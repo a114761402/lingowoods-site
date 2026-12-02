@@ -7,7 +7,7 @@
   <meta name="description" content="语林 LingoWoods 是为中文母语孩子设计的中文、英文、荷兰语和瑞典语分级阅读 App。听故事、点词语、做阅读理解，在 iPad 和 iPhone 上慢慢读。">
   <title>语林 LingoWoods · 四语分级阅读</title>
   <link rel="icon" href="assets/lingowoods-mark.png" type="image/png">
-  <link rel="stylesheet" href="site.css?v=20261203-demo-copy">
+  <link rel="stylesheet" href="site.css?v=20261203-reader-showcase">
   <script src="site.js?v=20261202-open-features" defer></script>
   <script src="experience.js?v=20261202-open-features" defer></script>
   <script src="ipad-demo.js?v=20261202-dialogue-audio" defer></script>
@@ -176,13 +176,32 @@
         <div class="device-stage">
           <figure class="device-panel device-tablet">
             <div class="device-frame">
-              <img class="device-display" src="assets/showcase/ipad-pro-reader.webp?v=story-covers" width="1652" height="1239" alt="iPad 横屏中的语林阅读页，英文句子下显示中文句意。" decoding="async">
-            </div>
-            <div class="ipad-demo-actions">
-              <button class="ipad-demo-button ipad-books-button" type="button" aria-haspopup="dialog" data-ipad-demo="shelf">‹ 书架</button>
-              <div class="ipad-ai-buttons">
-                <button class="ipad-demo-button" type="button" aria-haspopup="dialog" data-ipad-demo="ask">问 AI</button>
-                <button class="ipad-demo-button ipad-quiz-button" type="button" aria-haspopup="dialog" data-ipad-demo="quiz">AI 考考我</button>
+              <div class="tablet-reader">
+                <header class="tablet-reader-bar">
+                  <button class="ipad-demo-button tablet-books" type="button" aria-haspopup="dialog" data-ipad-demo="shelf"><span aria-hidden="true">‹</span> 书架</button>
+                  <span class="tablet-reader-language" lang="en">English</span>
+                </header>
+                <div class="tablet-reader-body">
+                  <div class="tablet-reader-story">
+                    <div class="tablet-reader-heading">
+                      <span class="tablet-reader-cover" aria-hidden="true"></span>
+                      <div>
+                        <h3 lang="en">The Moon in the Pond</h3>
+                        <p>池塘里的月亮</p>
+                      </div>
+                    </div>
+                    <ol class="tablet-reader-lines">
+                      <li><p lang="en">A traveller stopped for supper at his friend’s farm.</p><p>一位旅人来到朋友的农场吃晚饭。</p></li>
+                      <li><p lang="en">In the cellar, the family stared at a hammer stuck above the door.</p><p>地窖里，一家人盯着卡在门上方的一把锤子。</p></li>
+                      <li><p lang="en">They worried that it might fall and hurt somebody one day.</p><p>他们担心它哪天会掉下来砸伤人。</p></li>
+                      <li><p lang="en">The traveller stood on a step and lifted it down.</p><p>旅人站上台阶，把锤子取了下来。</p></li>
+                    </ol>
+                  </div>
+                  <div class="tablet-reader-actions">
+                    <button class="ipad-demo-button" type="button" aria-haspopup="dialog" data-ipad-demo="ask">问 AI</button>
+                    <button class="ipad-demo-button ipad-quiz-button" type="button" aria-haspopup="dialog" data-ipad-demo="quiz">AI 考考我</button>
+                  </div>
+                </div>
               </div>
             </div>
             <figcaption class="device-caption">iPad Pro · 双语阅读</figcaption>
