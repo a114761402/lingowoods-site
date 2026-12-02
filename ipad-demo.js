@@ -104,7 +104,6 @@ for (const listen of ipadDemoDialog.querySelectorAll('[data-ipad-listen]')) {
     }
 
     document.querySelector('#audio').pause();
-    stopQuizReading();
     stopSentence();
     setVoiceControls(panel, '暂停播放', true);
     try {

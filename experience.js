@@ -2,7 +2,6 @@ const experience = document.querySelector('#practice');
 const sentenceAudio = experience.querySelector('#experience-audio');
 const audioError = experience.querySelector('#experience-audio-error');
 const storyAudio = document.querySelector('#audio');
-const questionAudio = document.querySelector('#quiz-audio');
 const translationToggle = experience.querySelector('#experience-translation');
 const translations = [...experience.querySelectorAll('.experience-translation')];
 const definitions = { rakes: '耙子（复数）', pebble: '小石子' };
@@ -37,7 +36,6 @@ for (const button of experience.querySelectorAll('[data-line]')) {
     audioError.textContent = '';
     if (toggledOff) return;
     storyAudio.pause();
-    questionAudio.pause();
     playingButton = button;
     button.setAttribute('aria-pressed', 'true');
     const request = playRequest;
@@ -54,8 +52,6 @@ for (const button of experience.querySelectorAll('[data-line]')) {
 
 sentenceAudio.addEventListener('ended', stopSentence);
 storyAudio.addEventListener('play', stopSentence);
-questionAudio.addEventListener('play', stopSentence);
-sentenceAudio.addEventListener('play', stopQuizReading);
 
 for (const button of wordButtons) {
   button.addEventListener('click', () => {
@@ -75,7 +71,8 @@ function updateSaveButton() {
 }
 
 function renderWordList() {
-  experience.querySelector('#experience-empty').hidden = collection.size > 0;
+  experience.querySelector('#experience-words').hidden = collection.size === 0;
+  experience.querySelector('#experience-word-count').textContent = `${collection.size} 个`;
   wordList.replaceChildren();
   for (const [word, mastered] of collection) {
     const item = document.createElement('li');
@@ -111,18 +108,3 @@ saveWord.addEventListener('click', () => {
   renderWordList();
   saveStatus.textContent = `${selectedWord}${saved ? '已移出生词本' : '已加入生词本'}`;
 });
-
-const flowerQuestion = experience.querySelector('#experience-question');
-const flowerFeedback = experience.querySelector('#experience-answer');
-flowerQuestion.addEventListener('submit', event => {
-  event.preventDefault();
-  const correct = new FormData(flowerQuestion).get('pond-answer') === 'pebble';
-  flowerFeedback.textContent = correct ? '答对了！旅人把一颗小石子扔进了水里。' : '再试一次。听听第三句，看看旅人捡起了什么。';
-  if (!correct) return;
-  flowerQuestion.hidden = true;
-  experience.querySelector('#experience-flower').hidden = false;
-  experience.querySelector('#experience-flower-count').textContent = '1 朵花';
-  flowerFeedback.tabIndex = -1;
-  flowerFeedback.focus({ preventScroll: true });
-});
-flowerQuestion.addEventListener('change', () => { flowerFeedback.textContent = ''; });

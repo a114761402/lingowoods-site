@@ -7,10 +7,10 @@
   <meta name="description" content="语林 LingoWoods 是为中文母语孩子设计的中文、英文、荷兰语和瑞典语分级阅读 App。听故事、点词语、做阅读理解，在 iPad 和 iPhone 上慢慢读。">
   <title>语林 LingoWoods · 四语分级阅读</title>
   <link rel="icon" href="assets/lingowoods-mark.png" type="image/png">
-  <link rel="stylesheet" href="site.css?v=20261203-reader-showcase">
-  <script src="site.js?v=20261202-open-features" defer></script>
-  <script src="experience.js?v=20261202-open-features" defer></script>
-  <script src="ipad-demo.js?v=20261202-dialogue-audio" defer></script>
+  <link rel="stylesheet" href="site.css?v=20261203-compact">
+  <script src="site.js?v=20261203-compact" defer></script>
+  <script src="experience.js?v=20261203-compact" defer></script>
+  <script src="ipad-demo.js?v=20261203-compact" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">跳到正文</a>
@@ -27,13 +27,13 @@
 
   <main id="main">
     <section class="hero wrap" aria-labelledby="hero-title">
+      <p class="hero-release">敬请期待</p>
       <div class="hero-copy">
-        <h1 id="hero-title">从一个故事<br>读进四种语言</h1>
+        <h1 id="hero-title">从一个故事<br><span>读进四种语言</span></h1>
         <p class="intro">为中文母语孩子准备的 900 篇分级故事，涵盖中文、英文、荷兰语和瑞典语。</p>
         <p class="intro"><strong>AI 陪读</strong>能讲解生词和故事。实时语音版还会顺着故事主动追问。</p>
         <div class="hero-actions">
           <a class="button" href="#sample">试读一段</a>
-          <p class="hero-release">敬请期待</p>
         </div>
       </div>
       <div class="hero-art">
@@ -47,9 +47,7 @@
 
     <section class="sample-section wrap" id="sample" aria-labelledby="sample-title">
       <div class="sample-heading">
-        <p class="eyebrow"><span aria-hidden="true"></span> 故事试听</p>
-        <h2 id="sample-title">选一种语言，听一段故事</h2>
-        <p>四种语言各有一篇故事可以试听。听完以后，试着回答一道题。</p>
+        <h2 id="sample-title">四语试读</h2>
       </div>
       <div class="demo">
         <div class="demo-main">
@@ -69,98 +67,41 @@
             <audio id="audio" controls preload="metadata" src="assets/preview-zh.m4a" aria-label="中文故事朗读"></audio>
           </div>
         </div>
-        <form class="demo-quiz" id="demo-quiz">
-          <button type="button" class="quiz-control quiz-chinese" id="quiz-chinese" aria-expanded="false" aria-controls="question-zh option-zh-1 option-zh-2 option-zh-3" hidden>看中文</button>
-          <div class="quiz-question">
-            <p><strong id="question">客人从匣子里取出了什么？</strong><span class="quiz-translation" id="question-zh" hidden></span></p>
-            <button type="button" class="quiz-control quiz-sound" data-quiz-read="0" aria-label="听题目发音" aria-pressed="false"><span class="speaker-icon" aria-hidden="true"></span></button>
-          </div>
-          <fieldset aria-labelledby="question">
-            <div class="quiz-option">
-              <label><input type="radio" name="answer" value="0" required><span><span class="option-text">一颗珍珠</span><span class="quiz-translation" id="option-zh-1" hidden></span></span></label>
-              <button type="button" class="quiz-control quiz-sound" data-quiz-read="1" aria-label="听选项 1 发音" aria-pressed="false"><span class="speaker-icon" aria-hidden="true"></span></button>
-            </div>
-            <div class="quiz-option">
-              <label><input type="radio" name="answer" value="1"><span><span class="option-text">一片叶子</span><span class="quiz-translation" id="option-zh-2" hidden></span></span></label>
-              <button type="button" class="quiz-control quiz-sound" data-quiz-read="2" aria-label="听选项 2 发音" aria-pressed="false"><span class="speaker-icon" aria-hidden="true"></span></button>
-            </div>
-            <div class="quiz-option">
-              <label><input type="radio" name="answer" value="2"><span><span class="option-text">一枚戒指</span><span class="quiz-translation" id="option-zh-3" hidden></span></span></label>
-              <button type="button" class="quiz-control quiz-sound" data-quiz-read="3" aria-label="听选项 3 发音" aria-pressed="false"><span class="speaker-icon" aria-hidden="true"></span></button>
-            </div>
-          </fieldset>
-          <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
-          <p class="quiz-audio-error" id="quiz-audio-error" aria-live="polite"></p>
-          <audio id="quiz-audio" preload="none" hidden></audio>
-        </form>
       </div>
     </section>
 
     <section class="experience-section" id="practice" aria-labelledby="experience-title">
       <div class="wrap">
-        <p class="eyebrow"><span aria-hidden="true"></span> 试试语林的学习功能</p>
-        <h2 id="experience-title">读懂一篇，收藏几个词</h2>
-        <p class="experience-intro">跟着《池塘里的月亮》试一遍语林的阅读功能。点一句听发音，遇到生词就收进词本，最后答一道题，让阅读花园开一朵花。</p>
+        <h2 id="experience-title">逐句听读与查词</h2>
         <div class="experience-board">
-          <div class="experience-cover">
-            <div class="pond-art" aria-hidden="true"><i></i><b></b></div>
-            <div class="experience-story">
-              <p>英文 · 经典故事</p>
-              <h3 lang="en">The Moon<br>in the Pond</h3>
-              <p>池塘里的月亮</p>
-            </div>
+          <div class="experience-heading">
+            <h3 lang="en">The Moon in the Pond</h3>
+            <button class="experience-chip" id="experience-translation" type="button" aria-pressed="false">显示中文</button>
           </div>
-          <div class="experience-stage">
-            <div id="experience-read" class="experience-panel">
-              <div class="experience-heading">
-                <h3>逐句听读</h3>
-                <button class="experience-chip" id="experience-translation" type="button" aria-pressed="false">显示中文</button>
-              </div>
-              <p class="experience-help">点蓝绿色的词，就能查看意思。</p>
-              <ol class="experience-lines">
-                <li>
-                  <button class="experience-play" type="button" aria-label="听第 1 句" aria-pressed="false" data-line="9"><span aria-hidden="true">▶</span></button>
-                  <div><p lang="en">That evening, people with <button class="experience-word" aria-pressed="false" type="button" data-word="rakes">rakes</button> crowded round a village pond.</p><p class="experience-translation" hidden>那天傍晚，一群人拿着耙子挤在村里的池塘边。</p></div>
-                </li>
-                <li>
-                  <button class="experience-play" type="button" aria-label="听第 2 句" aria-pressed="false" data-line="10"><span aria-hidden="true">▶</span></button>
-                  <div><p lang="en">They thought the moon had fallen into the water.</p><p class="experience-translation" hidden>他们以为月亮掉进了水里。</p></div>
-                </li>
-                <li>
-                  <button class="experience-play" type="button" aria-label="听第 3 句" aria-pressed="false" data-line="11"><span aria-hidden="true">▶</span></button>
-                  <div><p lang="en">The traveller picked up a <button class="experience-word" aria-pressed="false" type="button" data-word="pebble">pebble</button> and tossed it in.</p><p class="experience-translation" hidden>旅人捡起一颗小石子，把它扔进水里。</p></div>
-                </li>
-              </ol>
-              <div class="experience-definition" id="experience-definition" hidden>
-                <div><strong id="experience-term" lang="en"></strong><p id="experience-meaning"></p></div>
-                <button class="experience-chip" type="button" id="experience-save">加入生词本</button>
-              </div>
-              <p class="experience-status" id="experience-audio-error" role="status"></p>
-            </div>
+          <p class="experience-help">点单词查意思，也可以收藏。</p>
+          <ol class="experience-lines">
+            <li>
+              <button class="experience-play" type="button" aria-label="听第 1 句" aria-pressed="false" data-line="9"><span aria-hidden="true">▶</span></button>
+              <div><p lang="en">That evening, people with <button class="experience-word" aria-pressed="false" type="button" data-word="rakes">rakes</button> crowded round a village pond.</p><p class="experience-translation" hidden>那天傍晚，一群人拿着耙子挤在村里的池塘边。</p></div>
+            </li>
+            <li>
+              <button class="experience-play" type="button" aria-label="听第 2 句" aria-pressed="false" data-line="10"><span aria-hidden="true">▶</span></button>
+              <div><p lang="en">They thought the moon had fallen into the water.</p><p class="experience-translation" hidden>他们以为月亮掉进了水里。</p></div>
+            </li>
+            <li>
+              <button class="experience-play" type="button" aria-label="听第 3 句" aria-pressed="false" data-line="11"><span aria-hidden="true">▶</span></button>
+              <div><p lang="en">The traveller picked up a <button class="experience-word" aria-pressed="false" type="button" data-word="pebble">pebble</button> and tossed it in.</p><p class="experience-translation" hidden>旅人捡起一颗小石子，把它扔进水里。</p></div>
+            </li>
+          </ol>
+          <div class="experience-definition" id="experience-definition" hidden>
+            <div><strong id="experience-term" lang="en"></strong><p id="experience-meaning"></p></div>
+            <button class="experience-chip" type="button" id="experience-save">加入生词本</button>
           </div>
-          <div class="experience-followup">
-            <div id="experience-words" class="experience-panel">
-              <h3>我的生词本</h3>
-              <p class="experience-help">复习刚刚收藏的词，认识了就标记为已掌握。</p>
-              <p class="experience-empty" id="experience-empty">点上方故事里的 <span lang="en">rakes</span> 或 <span lang="en">pebble</span>，就可以收藏到这里。</p>
-              <ul id="experience-word-list" class="experience-word-list" aria-label="收藏的词"></ul>
-            </div>
-            <div id="experience-garden" class="experience-panel">
-              <div class="experience-heading"><h3>阅读花园</h3><span class="experience-flower-count" id="experience-flower-count">0 朵花</span></div>
-              <p class="experience-help">在这次试读里，答对一道题，就能点亮一朵花。</p>
-              <form id="experience-question">
-                <fieldset>
-                  <legend lang="en">What did the traveller toss into the water?</legend>
-                  <label><input type="radio" name="pond-answer" value="leaf" required> <span lang="en">A leaf</span></label>
-                  <label><input type="radio" name="pond-answer" value="pebble"> <span lang="en">A pebble</span></label>
-                  <label><input type="radio" name="pond-answer" value="rake"> <span lang="en">A rake</span></label>
-                </fieldset>
-                <button class="button button-small" type="submit">核对答案</button>
-              </form>
-              <div id="experience-flower" class="experience-flower" aria-hidden="true" hidden>✿</div>
-              <p class="experience-status" id="experience-answer" role="status"></p>
-            </div>
-          </div>
+          <p class="experience-status" id="experience-audio-error" role="status"></p>
+          <details class="experience-words" id="experience-words" hidden>
+            <summary>生词本 <span id="experience-word-count"></span></summary>
+            <ul id="experience-word-list" class="experience-word-list" aria-label="收藏的词"></ul>
+          </details>
           <audio id="experience-audio" preload="none"></audio>
           <p id="experience-save-status" class="sr-only" role="status"></p>
         </div>
