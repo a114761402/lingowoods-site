@@ -51,7 +51,6 @@ function selectLanguage(button, focus = false) {
   gloss.open = false;
   translation.textContent = story.translation ?? '';
   audio.pause();
-  quizAudioError.textContent = '';
   audio.src = 'assets/preview-' + active + '.m4a';
   audio.setAttribute('aria-label', story.label);
 }

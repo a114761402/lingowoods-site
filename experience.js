@@ -55,8 +55,15 @@ storyAudio.addEventListener('play', stopSentence);
 
 for (const button of wordButtons) {
   button.addEventListener('click', () => {
+    const closing = selectedWord === button.dataset.word && !definitionCard.hidden;
+    for (const wordButton of wordButtons) {
+      wordButton.setAttribute('aria-pressed', String(!closing && wordButton === button));
+    }
+    if (closing) {
+      definitionCard.hidden = true;
+      return;
+    }
     selectedWord = button.dataset.word;
-    for (const wordButton of wordButtons) wordButton.setAttribute('aria-pressed', String(wordButton === button));
     experience.querySelector('#experience-term').textContent = selectedWord;
     experience.querySelector('#experience-meaning').textContent = definitions[selectedWord];
     button.closest('li').append(definitionCard);

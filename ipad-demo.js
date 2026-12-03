@@ -97,6 +97,9 @@ ipadVoiceAudio.addEventListener('error', () => {
   panel.querySelector('.ipad-dialog-status').textContent = '暂时无法播放，可以点「继续对话」阅读。';
 });
 ipadDemoDialog.addEventListener('close', stopIpadVoice);
+for (const storyLink of ipadDemoDialog.querySelectorAll('#ipad-shelf a')) {
+  storyLink.addEventListener('click', () => ipadDemoDialog.close());
+}
 
 for (const trigger of document.querySelectorAll('[data-ipad-demo]')) {
   trigger.addEventListener('click', () => {
