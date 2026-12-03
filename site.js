@@ -33,6 +33,14 @@ const gloss = document.querySelector('#gloss');
 const translation = document.querySelector('#translation');
 let active = 'zh';
 
+function setSampleTranslation(show) {
+  translation.hidden = !show;
+  gloss.textContent = show ? '隐藏中文' : '显示中文';
+  gloss.setAttribute('aria-expanded', String(show));
+}
+
+gloss.addEventListener('click', () => setSampleTranslation(translation.hidden));
+
 function selectLanguage(button, focus = false) {
   active = button.dataset.lang;
   const story = stories[active];
@@ -48,8 +56,8 @@ function selectLanguage(button, focus = false) {
   excerpt.textContent = story.excerpt;
   excerpt.lang = lang;
   gloss.hidden = !story.translation;
-  gloss.open = false;
   translation.textContent = story.translation ?? '';
+  setSampleTranslation(Boolean(story.translation));
   audio.pause();
   audio.src = 'assets/preview-' + active + '.m4a';
   audio.setAttribute('aria-label', story.label);

@@ -7,8 +7,8 @@ const tabletNarration = document.querySelector('#tablet-narration');
 const tabletListen = document.querySelector('#tablet-listen');
 const tabletListenLabel = document.querySelector('#tablet-listen-label');
 const tabletStatus = document.querySelector('#tablet-reader-status');
-const tabletTranslation = document.querySelector('#tablet-translation');
-const tabletTranslations = tabletTranslation.getAttribute('aria-controls').split(' ').map(id => document.getElementById(id));
+const tabletTranslationButtons = [...document.querySelectorAll('[data-tablet-translation]')];
+const tabletTranslations = tabletTranslationButtons[0].getAttribute('aria-controls').split(' ').map(id => document.getElementById(id));
 
 const tabletStory = document.querySelector('.tablet-reader-story');
 const tabletCues = [...tabletStory.querySelectorAll('[data-narration-start]')].map(line => ({
@@ -30,7 +30,7 @@ function highlightTabletLine(line) {
   const offset = current.top < bounds.top
     ? current.top - bounds.top
     : Math.max(0, current.bottom - bounds.bottom);
-  if (offset) tabletStory.scrollBy({ top: offset, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+  if (offset) tabletStory.scrollBy({ top: offset, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
 }
 
 function syncTabletNarration() {
@@ -39,12 +39,16 @@ function syncTabletNarration() {
   if (cue) highlightTabletLine(cue.line);
 }
 
-tabletTranslation.addEventListener('click', () => {
-  const show = tabletTranslation.getAttribute('aria-expanded') === 'false';
-  tabletTranslation.setAttribute('aria-expanded', String(show));
-  tabletTranslation.textContent = show ? '隐藏中文' : '显示中文';
-  for (const paragraph of tabletTranslations) paragraph.hidden = !show;
-});
+for (const button of tabletTranslationButtons) {
+  button.addEventListener('click', () => {
+    const show = button.getAttribute('aria-expanded') === 'false';
+    for (const control of tabletTranslationButtons) {
+      control.setAttribute('aria-expanded', String(show));
+      control.textContent = show ? '隐藏中文' : '显示中文';
+    }
+    for (const paragraph of tabletTranslations) paragraph.hidden = !show;
+  });
+}
 
 tabletListen.addEventListener('click', async () => {
   if (!tabletNarration.paused) {
@@ -77,7 +81,9 @@ for (const event of ['pause', 'ended']) {
 for (const player of [document.querySelector('#audio'), document.querySelector('#experience-audio'), ipadVoiceAudio]) {
   player.addEventListener('play', () => tabletNarration.pause());
 }
-document.querySelector('#tablet-word-practice').addEventListener('click', () => tabletNarration.pause());
+for (const link of document.querySelectorAll('[data-tablet-word-practice]')) {
+  link.addEventListener('click', () => tabletNarration.pause());
+}
 
 function showConversationTurn(panel, lastVisible) {
   const turns = [...panel.querySelectorAll('.ipad-turn')];

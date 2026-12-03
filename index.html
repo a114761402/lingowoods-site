@@ -7,10 +7,10 @@
   <meta name="description" content="语林 LingoWoods 是为中文母语孩子设计的中文、英文、荷兰语和瑞典语分级阅读 App。听故事、点词语、做阅读理解，在 iPad 和 iPhone 上慢慢读。">
   <title>语林 LingoWoods · 四语分级阅读</title>
   <link rel="icon" href="assets/lingowoods-mark.png" type="image/png">
-  <link rel="stylesheet" href="site.css?v=20261203-follow-reader">
-  <script src="site.js?v=20261203-review" defer></script>
-  <script src="experience.js?v=20261203-review" defer></script>
-  <script src="ipad-demo.js?v=20261203-follow-reader" defer></script>
+  <link rel="stylesheet" href="site.css?v=20261203-visible-tools">
+  <script src="site.js?v=20261203-visible-tools" defer></script>
+  <script src="experience.js?v=20261203-visible-tools" defer></script>
+  <script src="ipad-demo.js?v=20261203-visible-tools" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">跳到正文</a>
@@ -60,11 +60,11 @@
           <div id="story-panel" class="demo-story" role="tabpanel" aria-labelledby="tab-zh">
             <h3 id="story-title">买椟还珠</h3>
             <p id="story-excerpt" class="excerpt">商人正要把匣子包起来，客人却请他等一等。客人掀开盖子，轻轻取出珍珠，放回商人的掌心。</p>
-            <details id="gloss" class="gloss" hidden>
-              <summary>看中文意思</summary>
-              <p id="translation"></p>
-            </details>
-            <audio id="audio" controls preload="metadata" src="assets/preview-zh.m4a" aria-label="中文故事朗读"></audio>
+            <p class="sample-translation" id="translation" hidden></p>
+            <div class="sample-controls">
+              <audio id="audio" controls preload="metadata" src="assets/preview-zh.m4a" aria-label="中文故事朗读"></audio>
+              <button class="experience-chip" id="gloss" type="button" aria-expanded="false" aria-controls="translation" hidden>显示中文</button>
+            </div>
           </div>
         </div>
       </div>
@@ -98,10 +98,10 @@
             <button class="experience-chip" type="button" id="experience-save">加入生词本</button>
           </div>
           <p class="experience-status" id="experience-audio-error" role="status"></p>
-          <details class="experience-words" id="experience-words" hidden>
-            <summary>生词本 <span id="experience-word-count"></span></summary>
+          <div class="experience-words" id="experience-words" hidden>
+            <h4>生词本 <span id="experience-word-count"></span></h4>
             <ul id="experience-word-list" class="experience-word-list" aria-label="收藏的词"></ul>
-          </details>
+          </div>
           <audio id="experience-audio" preload="none"></audio>
           <p id="experience-save-status" class="sr-only" role="status"></p>
         </div>
@@ -141,8 +141,8 @@
                   <div class="tablet-reader-actions">
                     <div class="tablet-reader-tools">
                       <button class="ipad-demo-button" type="button" id="tablet-listen"><span class="speaker-icon" aria-hidden="true"></span><span id="tablet-listen-label">听这一段</span></button>
-                      <button class="ipad-demo-button tablet-reader-extra" type="button" id="tablet-translation" aria-expanded="true" aria-controls="tablet-zh-1 tablet-zh-2 tablet-zh-3 tablet-zh-4">隐藏中文</button>
-                      <a class="ipad-demo-button tablet-reader-extra" href="#practice" id="tablet-word-practice">查词收藏</a>
+                      <button class="ipad-demo-button tablet-reader-extra" type="button" data-tablet-translation aria-expanded="true" aria-controls="tablet-zh-1 tablet-zh-2 tablet-zh-3 tablet-zh-4">隐藏中文</button>
+                      <a class="ipad-demo-button tablet-reader-extra" href="#practice" data-tablet-word-practice>查词收藏</a>
                       <audio id="tablet-narration" src="assets/reader/tablet-narration-synced.mp3" preload="none" hidden></audio>
                       <p class="tablet-reader-status" id="tablet-reader-status" role="status"></p>
                     </div>
@@ -151,6 +151,10 @@
                   </div>
                 </div>
               </div>
+            </div>
+            <div class="tablet-mobile-tools">
+              <button class="ipad-demo-button" type="button" data-tablet-translation aria-expanded="true" aria-controls="tablet-zh-1 tablet-zh-2 tablet-zh-3 tablet-zh-4">隐藏中文</button>
+              <a class="ipad-demo-button" href="#practice" data-tablet-word-practice>查词收藏</a>
             </div>
             <figcaption class="device-caption">iPad Pro · 双语阅读</figcaption>
           </figure>

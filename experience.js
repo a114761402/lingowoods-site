@@ -6,6 +6,15 @@ const translationToggle = experience.querySelector('#experience-translation');
 const translations = [...experience.querySelectorAll('.experience-translation')];
 const definitions = { rakes: '耙子（复数）', pebble: '小石子' };
 const collection = new Map();
+const collectionKey = 'lingowoods-demo-words';
+try {
+  const savedWords = JSON.parse(sessionStorage.getItem(collectionKey) ?? '{}');
+  for (const [word, mastered] of Object.entries(savedWords)) {
+    if (Object.hasOwn(definitions, word) && typeof mastered === 'boolean') collection.set(word, mastered);
+  }
+} catch {
+  // The words remain available in memory if this browser disables storage.
+}
 const wordButtons = [...experience.querySelectorAll('[data-word]')];
 const definitionCard = experience.querySelector('#experience-definition');
 const saveWord = experience.querySelector('#experience-save');
@@ -77,6 +86,14 @@ function updateSaveButton() {
   saveWord.textContent = saved ? '已收藏 · 移除' : '加入生词本';
 }
 
+function persistWordList() {
+  try {
+    sessionStorage.setItem(collectionKey, JSON.stringify(Object.fromEntries(collection)));
+  } catch {
+    // The visible list continues to work without storage.
+  }
+}
+
 function renderWordList() {
   experience.querySelector('#experience-words').hidden = collection.size === 0;
   experience.querySelector('#experience-word-count').textContent = `${collection.size} 个`;
@@ -98,6 +115,7 @@ function renderWordList() {
     review.addEventListener('click', () => {
       const nowMastered = !collection.get(word);
       collection.set(word, nowMastered);
+      persistWordList();
       review.setAttribute('aria-pressed', String(nowMastered));
       review.textContent = nowMastered ? '已掌握' : '我认识了';
       saveStatus.textContent = `${word}${nowMastered ? '已标记为已掌握' : '移回待复习'}`;
@@ -111,7 +129,10 @@ saveWord.addEventListener('click', () => {
   const saved = collection.has(selectedWord);
   if (saved) collection.delete(selectedWord);
   else collection.set(selectedWord, false);
+  persistWordList();
   updateSaveButton();
   renderWordList();
   saveStatus.textContent = `${selectedWord}${saved ? '已移出生词本' : '已加入生词本'}`;
 });
+
+renderWordList();
