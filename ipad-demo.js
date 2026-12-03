@@ -10,6 +10,35 @@ const tabletStatus = document.querySelector('#tablet-reader-status');
 const tabletTranslation = document.querySelector('#tablet-translation');
 const tabletTranslations = tabletTranslation.getAttribute('aria-controls').split(' ').map(id => document.getElementById(id));
 
+const tabletStory = document.querySelector('.tablet-reader-story');
+const tabletCues = [...tabletStory.querySelectorAll('[data-narration-start]')].map(line => ({
+  line,
+  start: Number(line.dataset.narrationStart)
+}));
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+let currentTabletLine = null;
+
+function highlightTabletLine(line) {
+  if (line === currentTabletLine) return;
+  currentTabletLine?.removeAttribute('aria-current');
+  currentTabletLine = line;
+  if (!line) return;
+
+  line.setAttribute('aria-current', 'true');
+  const bounds = tabletStory.getBoundingClientRect();
+  const current = line.getBoundingClientRect();
+  const offset = current.top < bounds.top
+    ? current.top - bounds.top
+    : Math.max(0, current.bottom - bounds.bottom);
+  if (offset) tabletStory.scrollBy({ top: offset, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+}
+
+function syncTabletNarration() {
+  if (tabletNarration.paused || tabletNarration.ended) return;
+  const cue = tabletCues.findLast(cue => cue.start <= tabletNarration.currentTime) ?? tabletCues[0];
+  if (cue) highlightTabletLine(cue.line);
+}
+
 tabletTranslation.addEventListener('click', () => {
   const show = tabletTranslation.getAttribute('aria-expanded') === 'false';
   tabletTranslation.setAttribute('aria-expanded', String(show));
@@ -34,10 +63,15 @@ tabletNarration.addEventListener('play', () => {
   document.querySelector('#audio').pause();
   stopSentence();
   tabletListenLabel.textContent = '暂停播放';
+  syncTabletNarration();
 });
+for (const event of ['timeupdate', 'seeked']) {
+  tabletNarration.addEventListener(event, syncTabletNarration);
+}
 for (const event of ['pause', 'ended']) {
   tabletNarration.addEventListener(event, () => {
     tabletListenLabel.textContent = '听这一段';
+    highlightTabletLine(null);
   });
 }
 for (const player of [document.querySelector('#audio'), document.querySelector('#experience-audio'), ipadVoiceAudio]) {
