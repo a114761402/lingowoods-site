@@ -3,6 +3,48 @@ const ipadDemoPanels = [...ipadDemoDialog.querySelectorAll('section')];
 const ipadVoiceAudio = ipadDemoDialog.querySelector('#ipad-voice-audio');
 let ipadVoicePanel = null;
 
+const tabletNarration = document.querySelector('#tablet-narration');
+const tabletListen = document.querySelector('#tablet-listen');
+const tabletListenLabel = document.querySelector('#tablet-listen-label');
+const tabletStatus = document.querySelector('#tablet-reader-status');
+const tabletTranslation = document.querySelector('#tablet-translation');
+const tabletTranslations = tabletTranslation.getAttribute('aria-controls').split(' ').map(id => document.getElementById(id));
+
+tabletTranslation.addEventListener('click', () => {
+  const show = tabletTranslation.getAttribute('aria-expanded') === 'false';
+  tabletTranslation.setAttribute('aria-expanded', String(show));
+  tabletTranslation.textContent = show ? '隐藏中文' : '显示中文';
+  for (const paragraph of tabletTranslations) paragraph.hidden = !show;
+});
+
+tabletListen.addEventListener('click', async () => {
+  if (!tabletNarration.paused) {
+    tabletNarration.pause();
+    return;
+  }
+  tabletStatus.textContent = '';
+  try {
+    await tabletNarration.play();
+  } catch (error) {
+    if (error.name !== 'AbortError') tabletStatus.textContent = '暂时无法播放，请再试一次。';
+  }
+});
+
+tabletNarration.addEventListener('play', () => {
+  document.querySelector('#audio').pause();
+  stopSentence();
+  tabletListenLabel.textContent = '暂停播放';
+});
+for (const event of ['pause', 'ended']) {
+  tabletNarration.addEventListener(event, () => {
+    tabletListenLabel.textContent = '听这一段';
+  });
+}
+for (const player of [document.querySelector('#audio'), document.querySelector('#experience-audio'), ipadVoiceAudio]) {
+  player.addEventListener('play', () => tabletNarration.pause());
+}
+document.querySelector('#tablet-word-practice').addEventListener('click', () => tabletNarration.pause());
+
 function showConversationTurn(panel, lastVisible) {
   const turns = [...panel.querySelectorAll('.ipad-turn')];
   turns.forEach((turn, index) => {
@@ -62,6 +104,7 @@ for (const trigger of document.querySelectorAll('[data-ipad-demo]')) {
     const activePanel = ipadDemoPanels.find(panel => panel.id === target);
     if (!activePanel) return;
 
+    tabletNarration.pause();
     stopIpadVoice();
     for (const panel of ipadDemoPanels) panel.hidden = panel !== activePanel;
     showConversationTurn(activePanel, 0);

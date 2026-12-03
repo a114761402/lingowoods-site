@@ -226,6 +226,16 @@ audio { width: min(100%, 24rem); }
 .tablet-reader-actions { display: grid; align-self: start; gap: .45rem; border-inline-start: 1px solid #dce5d8; padding-inline-start: clamp(.5rem, 2.1cqw, 1rem); }
 .ipad-demo-button { min-height: 44px; padding: .25rem .5rem; border: 1px solid #cddccc; border-radius: .6rem; background: #fcfbf2; color: var(--forest); font-size: clamp(.78rem, 2.15cqw, .95rem); font-weight: 750; line-height: 1.2; white-space: nowrap; }
 .ipad-demo-button:hover { background: var(--mint); }
+.tablet-reader-tools { display: none; gap: .38rem; padding-bottom: .45rem; border-bottom: 1px solid #dce5d8; }
+.tablet-reader-tools .ipad-demo-button { display: flex; align-items: center; justify-content: center; gap: .28rem; text-decoration: none; }
+.tablet-reader-status { font-size: .78rem; color: var(--muted); line-height: 1.35; }
+.tablet-reader-status:empty { display: none; }
+@media (min-width: 48rem) {
+  @container (min-width: 31rem) {
+    .tablet-reader-tools { display: grid; }
+    .tablet-reader-actions { max-height: 100%; overflow: auto; }
+  }
+}
 .tablet-books { display: inline-flex; align-items: center; gap: .35rem; border-color: transparent; background: transparent; padding-inline-end: .75rem; }
 .tablet-books span { font-size: 1.45em; line-height: .8; }
 .ipad-quiz-button { border-color: var(--forest); background: var(--forest); color: #fff; }

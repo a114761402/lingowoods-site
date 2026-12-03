@@ -7,10 +7,10 @@
   <meta name="description" content="语林 LingoWoods 是为中文母语孩子设计的中文、英文、荷兰语和瑞典语分级阅读 App。听故事、点词语、做阅读理解，在 iPad 和 iPhone 上慢慢读。">
   <title>语林 LingoWoods · 四语分级阅读</title>
   <link rel="icon" href="assets/lingowoods-mark.png" type="image/png">
-  <link rel="stylesheet" href="site.css?v=20261203-release-size">
+  <link rel="stylesheet" href="site.css?v=20261203-tablet-tools">
   <script src="site.js?v=20261203-compact" defer></script>
   <script src="experience.js?v=20261203-compact" defer></script>
-  <script src="ipad-demo.js?v=20261203-compact" defer></script>
+  <script src="ipad-demo.js?v=20261203-tablet-tools" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">跳到正文</a>
@@ -132,13 +132,20 @@
                       </div>
                     </div>
                     <ol class="tablet-reader-lines">
-                      <li><p lang="en">A traveller stopped for supper at his friend’s farm.</p><p>一位旅人来到朋友的农场吃晚饭。</p></li>
-                      <li><p lang="en">In the cellar, the family stared at a hammer stuck above the door.</p><p>地窖里，一家人盯着卡在门上方的一把锤子。</p></li>
-                      <li><p lang="en">They worried that it might fall and hurt somebody one day.</p><p>他们担心它哪天会掉下来砸伤人。</p></li>
-                      <li><p lang="en">The traveller stood on a step and lifted it down.</p><p>旅人站上台阶，把锤子取了下来。</p></li>
+                      <li><p lang="en">A traveller stopped for supper at his friend’s farm.</p><p id="tablet-zh-1">一位旅人来到朋友的农场吃晚饭。</p></li>
+                      <li><p lang="en">In the cellar, the family stared at a hammer stuck above the door.</p><p id="tablet-zh-2">地窖里，一家人盯着卡在门上方的一把锤子。</p></li>
+                      <li><p lang="en">They worried that it might fall and hurt somebody one day.</p><p id="tablet-zh-3">他们担心它哪天会掉下来砸伤人。</p></li>
+                      <li><p lang="en">The traveller stood on a step and lifted it down.</p><p id="tablet-zh-4">旅人站上台阶，把锤子取了下来。</p></li>
                     </ol>
                   </div>
                   <div class="tablet-reader-actions">
+                    <div class="tablet-reader-tools">
+                      <button class="ipad-demo-button" type="button" id="tablet-listen"><span class="speaker-icon" aria-hidden="true"></span><span id="tablet-listen-label">听这一段</span></button>
+                      <button class="ipad-demo-button" type="button" id="tablet-translation" aria-expanded="true" aria-controls="tablet-zh-1 tablet-zh-2 tablet-zh-3 tablet-zh-4">隐藏中文</button>
+                      <a class="ipad-demo-button" href="#practice" id="tablet-word-practice">查词收藏</a>
+                      <audio id="tablet-narration" src="assets/reader/tablet-narration.mp3" preload="none" hidden></audio>
+                      <p class="tablet-reader-status" id="tablet-reader-status" role="status"></p>
+                    </div>
                     <button class="ipad-demo-button" type="button" aria-haspopup="dialog" data-ipad-demo="ask">问 AI</button>
                     <button class="ipad-demo-button ipad-quiz-button" type="button" aria-haspopup="dialog" data-ipad-demo="quiz">AI 考考我</button>
                   </div>
