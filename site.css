@@ -53,7 +53,7 @@ nav a:not(:hover) { text-decoration-color: transparent; }
 .intro + .intro { margin-top: .55rem; }
 .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem 1rem; margin-top: 1.7rem; }
 .hero h1 span { white-space: nowrap; }
-.site-release { justify-self: center; padding: .18rem .8rem; border-radius: 999px; background: var(--mint); color: var(--forest); font-size: .92rem; font-weight: 750; }
+.site-release { justify-self: center; padding: .18rem .9rem; border-radius: 999px; background: var(--mint); color: var(--forest); font-size: clamp(1.1rem, 2vw, 1.2rem); font-weight: 750; }
 .hero-art { position: relative; overflow: hidden; border-radius: 1.45rem; background: var(--mist); box-shadow: 0 1.15rem 2.5rem #2142351a; transform-origin: 60% 70%; animation: enter .8s .08s ease both; }
 .hero-art img { width: 100%; aspect-ratio: 1.24; height: auto; object-fit: cover; }
 .device-section { padding-block: 0 clamp(2.7rem, 6vw, 5rem); background: #e8edde; }
