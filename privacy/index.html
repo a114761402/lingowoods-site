@@ -28,7 +28,7 @@
     <p class="lang-switch"><a href="#en" lang="en">English version below</a></p>
 
     <div class="summary">
-      <p><strong>简单说：</strong>不用注册，没有广告，没有统计和追踪。阅读记录留在您的设备上。孩子朗读时只在设备上识别。AI 问答默认关闭，只有家长同意后，才会把孩子问题的<strong>文字</strong>直接发给 Anthropic 的 Claude；不经过我们的服务器（我们没有服务器），也不发送任何用户或设备标识符。</p>
+      <p><strong>简单说：</strong>不用注册，没有广告，没有统计和追踪。阅读记录留在您的设备上。孩子朗读时只在设备上识别。AI 问答默认关闭，只有家长同意后，才会把孩子问题的<strong>文字</strong>直接发给 Anthropic 的 Claude；不经过我们的服务器（我们没有服务器），也不发送姓名、Apple ID、广告标识符或设备编号。</p>
     </div>
 
     <h2>1. 留在设备上的信息</h2>
@@ -44,7 +44,7 @@
       <li>问题先在设备上转成文字，App 会尽量去掉名字、数字、网址等个人信息；</li>
       <li>App 把<strong>问题文字</strong>和当前故事的相关句子，<strong>直接从 App 发到 Anthropic 的 Claude API</strong>（Haiku 模型），生成简短的回答，再在设备上读出来；</li>
       <li>请求不经过 Apple，也不经过我们的服务器——<strong>我们没有自己的服务器</strong>，不会收到、也不会保存孩子的问题和 AI 的回答；</li>
-      <li><strong>不发送任何用户或设备标识符</strong>：没有姓名、Apple ID、广告标识符或设备编号。请求附带的 Apple App Attest 证明只用来确认请求来自正版语林 App；</li>
+      <li><strong>不发送姓名、Apple ID、广告标识符或设备编号</strong>。为了证明请求来自正版 App，Apple 的 App Attest 会发送一个为这次安装随机生成的密钥；它不能识别孩子或设备，重新安装 App 后会换成新的；</li>
       <li>不发送录音、联系人、位置或作答记录。</li>
     </ul>
     <p>Anthropic 作为服务提供方按其条款处理这些文字：</p>
@@ -70,7 +70,7 @@
     <p>语林是给孩子读故事的 App，但没有加入 App Store 的「儿童」类别。</p>
     <ul>
       <li><strong>家长同意：</strong>唯一联网的 AI 问答默认关闭，只有家长通过家长验证、看完同意页并点「同意」后才会打开；家长可以随时关掉。</li>
-      <li><strong>尽量少的数据：</strong>只发送问题文字和故事句子，发送前在设备上去掉个人信息；不发送录音和任何标识符。</li>
+      <li><strong>尽量少的数据：</strong>只发送问题文字和故事句子，发送前在设备上去掉个人信息；不发送录音，也不发送姓名、Apple ID、广告标识符或设备编号。</li>
       <li><strong>没有账号：</strong>我们不要求注册，也不保存孩子的任何资料，所以没有可以对应到某个孩子的档案。</li>
       <li><strong>删除：</strong>设备上的记录可以在「设置」里清空或删除 App。如需让我们协助删除，或询问 Anthropic 那边可能保留的内容，请写信到 <a href="mailto:luchuangl@gmail.com">luchuangl@gmail.com</a>。</li>
     </ul>
@@ -97,7 +97,7 @@
       <p class="meta">Effective date: December 5, 2026</p>
 
       <div class="summary">
-        <p><strong>In short:</strong> no account, no ads, no analytics or tracking. Reading progress stays on your device. When your child reads aloud, speech is recognized on the device. AI questions are off by default; only after a parent agrees is the <strong>text</strong> of a child's question sent directly to Anthropic's Claude. Nothing goes through a server of ours (we have none), and no user or device identifier is sent.</p>
+        <p><strong>In short:</strong> no account, no ads, no analytics or tracking. Reading progress stays on your device. When your child reads aloud, speech is recognized on the device. AI questions are off by default; only after a parent agrees is the <strong>text</strong> of a child's question sent directly to Anthropic's Claude. Nothing goes through a server of ours (we have none), and no name, Apple ID, advertising ID or device ID is sent.</p>
       </div>
 
       <h2>1. Data that stays on the device</h2>
@@ -113,7 +113,7 @@
         <li>the question is turned into text on the device, and the app tries to remove names, numbers, links and other personal details;</li>
         <li>the app sends the <strong>question text</strong> and the relevant sentences of the current story <strong>straight from the app to Anthropic's Claude API</strong> (Haiku model), which writes a short answer that is read aloud on the device;</li>
         <li>requests do not go through Apple or through a server of ours. <strong>We run no server of our own</strong> and never receive or store your child's questions or the AI's answers;</li>
-        <li><strong>no user or device identifier is sent</strong>: no name, Apple ID, advertising identifier or device ID. The Apple App Attest proof attached to each request only shows that it comes from a genuine copy of LingoWoods;</li>
+        <li><strong>No name, Apple ID, advertising ID or device ID is sent.</strong> To prove the request comes from the genuine app, Apple's App Attest sends a random key created for this installation; it does not identify the child or the device, and a new one is created if the app is reinstalled;</li>
         <li>no audio, contacts, location or quiz answers are sent.</li>
       </ul>
       <p>Anthropic processes this text as a service provider under its own terms:</p>
@@ -139,7 +139,7 @@
       <p>LingoWoods is a reading app for children, but it is not in the App Store Kids Category.</p>
       <ul>
         <li><strong>Parental consent:</strong> the only online feature, AI questions, is off by default. It turns on only after a parent passes the parental gate, reads the consent screen and taps "Agree". A parent can turn it off at any time.</li>
-        <li><strong>Minimal data:</strong> only the question text and story sentences are sent, with personal details removed on the device first. No audio and no identifiers are sent.</li>
+        <li><strong>Minimal data:</strong> only the question text and story sentences are sent, with personal details removed on the device first. No audio, name, Apple ID, advertising ID or device ID is sent.</li>
         <li><strong>No account:</strong> we don't ask anyone to sign up and we store no data about any child, so there is no profile that could be linked to a child.</li>
         <li><strong>Deletion:</strong> records on the device can be erased in Settings or by deleting the app. To ask us for help with deletion, or about content Anthropic may still hold, email <a href="mailto:luchuangl@gmail.com">luchuangl@gmail.com</a>.</li>
       </ul>
