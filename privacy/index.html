@@ -24,37 +24,46 @@
 
   <main id="main" class="legal">
     <h1>隐私政策</h1>
-    <p class="meta">生效日期：2026 年 12 月 5 日</p>
+    <p class="meta">生效日期：2026 年 12 月 23 日</p>
     <p class="lang-switch"><a href="#en" lang="en">English version below</a></p>
 
     <div class="summary">
-      <p><strong>简单说：</strong>不用注册，没有广告，没有统计和追踪。阅读记录留在您的设备上。孩子朗读时只在设备上识别。AI 问答默认关闭，只有家长同意后，才会把孩子问题的<strong>文字</strong>直接发给 Anthropic 的 Claude；不经过我们的服务器（我们没有服务器），也不发送姓名、Apple ID、广告标识符或设备编号。</p>
+      <p><strong>简单说：</strong>不用注册，没有广告，没有统计和追踪。阅读记录留在您的设备上。AI 问答默认关闭，关闭时孩子的声音不离开设备，只有家长同意打开后，才会把对话的<strong>文字</strong>和相关的故事、题目内容直接发给 Anthropic 的 Claude。这些请求不经过我们的服务器，也不附带 Apple ID、广告标识符或设备编号。</p>
     </div>
 
     <h2>1. 留在设备上的信息</h2>
-    <p>阅读记录、答题成绩、星星、生词本、设置和导入的故事，都保存在这台设备上。如果设备登录了 iCloud，这些记录会通过 Apple 的 iCloud 键值存储在您自己的设备之间同步；我们看不到这些数据。您可以在「设置」里清空记录，或删除 App。</p>
+    <p>阅读记录、答题成绩、星星、生词本、设置和导入的故事，都保存在这台设备上。如果设备登录了 iCloud，阅读记录、答题成绩、星星、生词本和设置会通过 Apple 的 iCloud 键值存储在您自己的设备之间同步；我们看不到这些数据。导入的故事和 AI 练习记录不会同步，换设备时请用「设置」里的备份文件。</p>
+    <p>「设置」里可以清空记录。清空不会删掉导入的故事和 AI 问题报告，它们要分别删除。删除 App 会删掉设备上的全部内容；iCloud 里同步过的记录还在，重新安装后会恢复，要一起清掉，请先在 App 里清空记录再删除。</p>
 
     <h2>2. 麦克风和语音识别</h2>
-    <p>「我来读」和 AI 问答都会用到麦克风。孩子的声音只在设备上用 Apple 的离线语音识别转成文字；录音不会上传，也不会保存。</p>
+    <p>「我来读」和 AI 问答都会用到麦克风。我们不保存录音，也收不到录音。</p>
+    <ul>
+      <li><strong>AI 问答关闭时，「我来读」</strong>只用 Apple 的离线语音识别，声音和文字都不离开设备。设备不支持这种语言的离线识别时，这个按钮不会出现。</li>
+      <li><strong>AI 问答打开后</strong>，「我来读」也由 AI 来听：孩子说的和读的内容会转成文字发给 Anthropic。语音优先在设备上识别。1.0 版里，如果设备没有这种语言的离线识别，或者离线识别没有启动、没有听出内容，声音会发给 Apple 的语音识别服务。从 1.1 版开始，只在设备上识别。</li>
+    </ul>
+    <p>声音不会发给 Anthropic，也不会发给我们。</p>
 
     <h2>3. AI 问答（默认关闭，需家长同意）</h2>
-    <p>AI 问答在安装后是关闭的。家长要先通过家长验证，再在同意页上看清楚会发送什么、发给谁，点「同意」后才会打开。家长可以随时在设置里关掉。</p>
+    <p>AI 问答在安装后是关闭的。1.0 版里，如果您在另一台设备上已经同意，或者从 iCloud、备份恢复了记录，开关会保持打开；从 1.1 版开始，每台设备都要重新同意。家长要先通过家长验证，再在同意页上看清楚会发送什么、发给谁，点「同意」后才会打开。家长可以随时在设置里关掉。</p>
     <p>打开后，孩子说出关于故事的问题时：</p>
     <ul>
-      <li>问题先在设备上转成文字，App 会尽量去掉名字、数字、网址等个人信息；</li>
-      <li>App 把<strong>问题文字</strong>和当前故事的相关句子，<strong>直接从 App 发到 Anthropic 的 Claude API</strong>（Haiku 模型），生成简短的回答，再在设备上读出来；</li>
-      <li>请求不经过 Apple，也不经过我们的服务器——<strong>我们没有自己的服务器</strong>，不会收到、也不会保存孩子的问题和 AI 的回答；</li>
-      <li><strong>不发送姓名、Apple ID、广告标识符或设备编号</strong>。为了证明请求来自正版 App，Apple 的 App Attest 会发送一个为这次安装随机生成的密钥；它不能识别孩子或设备，重新安装 App 后会换成新的；</li>
-      <li>不发送录音、联系人、位置或作答记录。</li>
+      <li>说的话先转成文字。App 会尽量去掉名字、电话、网址等个人信息，但不能保证每次都去干净，请提醒孩子不要说出真实姓名和住址；</li>
+      <li>App 把<strong>这次对话的文字</strong>、当前故事的内容，以及正在讨论的题目（包括孩子选的答案和正确答案），<strong>直接从 App 发到 Anthropic 的 Claude API</strong>，生成简短的回答，再在设备上读出来；</li>
+      <li>「AI 考考我」会发送以前没答好、这次再问的题；请 AI 找故事时，会发送找到的故事的标题；</li>
+      <li>1.0 版还会附上学习情况：最近答题的故事名和成绩、较弱的题型、上次朗读的结果和读错的词、上次的表扬、生词本里和这篇故事有关的词。在书架上点「AI」时，还会发送最近 30 个阅读日每天读完的故事名和日期、花朵数、连续天数和上次读的故事。从 1.1 版开始不再发送这些；</li>
+      <li>请求<strong>不经过我们的服务器</strong>，我们不会收到、也不会保存孩子的问题和 AI 的回答；</li>
+      <li>App <strong>不附带 Apple ID、广告标识符或设备编号</strong>。为了证明请求来自正版 App，Apple 的 App Attest 会发送一个为这次安装随机生成的密钥；它不能识别孩子或设备，重新安装 App 后会换成新的；</li>
+      <li>不发送录音、联系人或位置；</li>
+      <li>AI 打开时，App 还会从我们在 Apple iCloud 上的公开设置里读取每天的次数上限，不上传任何内容。</li>
     </ul>
     <p>Anthropic 作为服务提供方按其条款处理这些文字：</p>
     <ul>
-      <li>API 的输入和输出会在 <strong>30 天内</strong>从 Anthropic 的系统中删除；</li>
-      <li>被 Anthropic 安全系统标记为可能违反使用政策的内容，会保留更久（<strong>最长 2 年</strong>），用于防止滥用；</li>
-      <li>Anthropic <strong>不用 API 数据训练模型</strong>。</li>
+      <li>API 的输入和输出一般会在 <strong>30 天内</strong>从 Anthropic 的系统中删除；</li>
+      <li>被 Anthropic 安全系统标记为可能违反使用政策的内容，会保留更久（<strong>最长 2 年</strong>，安全分类分数最长 7 年），用于防止滥用；</li>
+      <li>按 Anthropic 的商业条款，默认<strong>不用 API 数据训练模型</strong>。</li>
     </ul>
     <p>来源：<a href="https://privacy.claude.com/en/articles/7996866" lang="en">How long do you store my organization's data?</a>、<a href="https://privacy.claude.com/en/articles/7996868" lang="en">Is my data used for model training?</a>、<a href="https://www.anthropic.com/legal/privacy" lang="en">Anthropic 隐私政策</a>。</p>
-    <p>每次对话开始时，App 会告诉孩子这是 AI，不是真人。AI 的回答可能有错，我们建议家长陪孩子一起用。</p>
+    <p>第一次使用时，App 会告诉孩子这是 AI，不是真人；对话界面上一直标着“AI”。点“报告问题”会把那条回答记在设备上，家长可以在「设置」里发给我们。AI 的回答可能有错，我们建议家长陪孩子一起用。</p>
 
     <h2>4. 我们不做的事</h2>
     <ul>
@@ -68,23 +77,23 @@
     <h2>5. 儿童</h2>
     <p>语林是给孩子读故事的 App，但没有加入 App Store 的「儿童」类别。</p>
     <ul>
-      <li><strong>家长同意：</strong>唯一联网的 AI 问答默认关闭，只有家长通过家长验证、看完同意页并点「同意」后才会打开；家长可以随时关掉。</li>
-      <li><strong>尽量少的数据：</strong>只发送问题文字和故事句子，发送前在设备上去掉个人信息；不发送录音，也不发送姓名、Apple ID、广告标识符或设备编号。</li>
+      <li><strong>家长同意：</strong>AI 问答默认关闭，只有家长通过家长验证、看完同意页并点「同意」后才会打开；家长可以随时关掉。</li>
+      <li><strong>尽量少的数据：</strong>只发送回答问题要用的文字，发送前尽量去掉个人信息；不发送录音给 Anthropic，也不附带 Apple ID、广告标识符或设备编号。</li>
       <li><strong>没有账号：</strong>我们不要求注册，也不保存孩子的任何资料，所以没有可以对应到某个孩子的档案。</li>
-      <li><strong>删除：</strong>设备上的记录可以在「设置」里清空或删除 App。如需让我们协助删除，或询问 Anthropic 那边可能保留的内容，请写信到 <a href="mailto:luchuangdutch@gmail.com">luchuangdutch@gmail.com</a>。</li>
+      <li><strong>删除：</strong>设备上的记录可以在「设置」里清空，做法见第 1 节。如需让我们协助删除，或询问 Anthropic 那边可能保留的内容，请写信到 <a href="mailto:luchuangdutch@gmail.com">luchuangdutch@gmail.com</a>。</li>
     </ul>
-    <p>我们按这种做法来满足美国《儿童在线隐私保护法》（COPPA）和欧盟《通用数据保护条例》（GDPR）对儿童数据的要求：在美国，13 岁以下儿童使用 AI 问答需要家长同意；在荷兰，16 岁以下需要家长同意。</p>
+    <p>我们参照美国《儿童在线隐私保护法》（COPPA）和欧盟《通用数据保护条例》（GDPR）设计了这些做法。家长验证是一道算术题，不能核实身份，请家长自己保管好设备和设置。</p>
 
     <h2>6. 您的选择</h2>
     <ul>
-      <li>在设置里关闭 AI 问答（关闭后立即停止发送）；</li>
-      <li>在设置里清空所有记录，或删除 App；</li>
+      <li>在设置里关闭 AI 问答（关闭后不再发送新的内容）；</li>
+      <li>在设置里清空记录，或删除 App；</li>
       <li>关闭设备的 iCloud 同步；</li>
       <li>发邮件给我们提出问题或要求。</li>
     </ul>
 
     <h2>7. 变更</h2>
-    <p>本政策有变化时，我们会更新本页的生效日期；重大变化会在 App 里提示。</p>
+    <p>本政策有变化时，我们会更新本页的生效日期；AI 发送的内容有变化时，App 会重新请家长同意。</p>
 
     <h2>8. 联系我们</h2>
     <p>运营者（数据控制者）：Chuang Lu（个人开发者），语林 LingoWoods 的发布者<br>邮箱：<a href="mailto:luchuangdutch@gmail.com">luchuangdutch@gmail.com</a>（隐私问题、删除请求、AI 回答的问题都可以写信，我们一般在 3 个工作日内回复）</p>
@@ -93,36 +102,45 @@
 
     <div lang="en" id="en">
       <h1>Privacy Policy</h1>
-      <p class="meta">Effective date: December 5, 2026</p>
+      <p class="meta">Effective date: December 23, 2026</p>
 
       <div class="summary">
-        <p><strong>In short:</strong> no account, no ads, no analytics or tracking. Reading progress stays on your device. When your child reads aloud, speech is recognized on the device. AI questions are off by default; only after a parent agrees is the <strong>text</strong> of a child's question sent directly to Anthropic's Claude. Nothing goes through a server of ours (we have none), and no name, Apple ID, advertising ID or device ID is sent.</p>
+        <p><strong>In short:</strong> no account, no ads, no analytics or tracking. Reading progress stays on your device. AI questions are off by default, and while they are off your child's voice does not leave the device. Only after a parent agrees are the <strong>text</strong> of the conversation and the related story and quiz content sent directly to Anthropic's Claude. These requests do not pass through a server of ours and carry no Apple ID, advertising ID or device ID.</p>
       </div>
 
       <h2>1. Data that stays on the device</h2>
-      <p>Reading history, quiz scores, stars, saved words, settings and imported stories are stored on the device. If the device is signed in to iCloud, this data syncs between your own devices through Apple's iCloud key-value storage; we cannot see it. You can erase it in Settings or by deleting the app.</p>
+      <p>Reading history, quiz scores, stars, saved words, settings and imported stories are stored on the device. If the device is signed in to iCloud, reading history, quiz scores, stars, saved words and settings sync between your own devices through Apple's iCloud key-value storage; we cannot see them. Imported stories and AI practice records do not sync; use the backup file in Settings to move them.</p>
+      <p>You can erase records in Settings. That does not remove imported stories or saved AI problem reports, which are deleted separately. Deleting the app removes everything on the device, but records already synced to iCloud remain and return after a reinstall; to clear those too, erase records in the app before deleting it.</p>
 
       <h2>2. Microphone and speech recognition</h2>
-      <p>"I'll read" and AI questions use the microphone. Your child's voice is turned into text on the device with Apple's on-device speech recognition. Audio is never uploaded or stored.</p>
+      <p>"I'll read" and AI questions use the microphone. We never receive or store audio.</p>
+      <ul>
+        <li><strong>While AI questions are off, "I'll read"</strong> uses only Apple's on-device recognition; neither voice nor text leaves the device. If the device has no offline recognition for a language, the button is not shown.</li>
+        <li><strong>Once AI questions are on</strong>, the AI also listens to "I'll read": what your child says or reads is turned into text and sent to Anthropic. Speech is recognized on the device where possible. In version 1.0, if the device has no offline recognition for the language, or it fails to start or hears no words, the audio is sent to Apple's speech recognition service. From version 1.1, speech is recognized on the device only.</li>
+      </ul>
+      <p>Audio is never sent to Anthropic or to us.</p>
 
       <h2>3. AI questions (off by default, parental consent)</h2>
-      <p>AI questions are off when the app is installed. A parent must pass the parental gate, read a consent screen that explains what is sent and to whom, and tap "Agree". A parent can turn it off at any time in Settings.</p>
+      <p>AI questions are off when the app is installed. In version 1.0, if you already agreed on another device, or restore records from iCloud or a backup, the switch stays on; from version 1.1, each device asks for consent again. A parent must pass the parental gate, read a consent screen that explains what is sent and to whom, and tap "Agree". A parent can turn it off at any time in Settings.</p>
       <p>When it is on and your child asks a question about a story:</p>
       <ul>
-        <li>the question is turned into text on the device, and the app tries to remove names, numbers, links and other personal details;</li>
-        <li>the app sends the <strong>question text</strong> and the relevant sentences of the current story <strong>straight from the app to Anthropic's Claude API</strong> (Haiku model), which writes a short answer that is read aloud on the device;</li>
-        <li>requests do not go through Apple or through a server of ours. <strong>We run no server of our own</strong> and never receive or store your child's questions or the AI's answers;</li>
-        <li><strong>No name, Apple ID, advertising ID or device ID is sent.</strong> To prove the request comes from the genuine app, Apple's App Attest sends a random key created for this installation; it does not identify the child or the device, and a new one is created if the app is reinstalled;</li>
-        <li>no audio, contacts, location or quiz answers are sent.</li>
+        <li>speech is turned into text. The app tries to remove names, phone numbers, links and other personal details, but cannot guarantee it every time; please remind your child not to say their real name or address;</li>
+        <li>the app sends the <strong>text of the conversation</strong>, the content of the current story and the quiz question being discussed (including your child's choice and the correct answer) <strong>straight from the app to Anthropic's Claude API</strong>, which writes a short answer that is read aloud on the device;</li>
+        <li>the AI quiz sends an earlier missed question that it asks again, and asking the AI to find a story sends the titles found;</li>
+        <li>version 1.0 also sends learning data: recent quiz titles and scores, weaker question types, the last reading-aloud result and misread words, the last praise, and saved words from this story. Tapping AI on the shelf also sends the titles and dates of stories finished on the last 30 reading days, the number of flowers, the streak and the last story read. From version 1.1 none of this is sent;</li>
+        <li>requests <strong>do not go through a server of ours</strong>; we never receive or store your child's questions or the AI's answers;</li>
+        <li>the app <strong>attaches no Apple ID, advertising ID or device ID</strong>. To prove the request comes from the genuine app, Apple's App Attest sends a random key created for this installation; it does not identify the child or the device, and a new one is created if the app is reinstalled;</li>
+        <li>no audio, contacts or location are sent;</li>
+        <li>while AI is on, the app also reads the daily limit from our public settings on Apple's iCloud. It uploads nothing there.</li>
       </ul>
       <p>Anthropic processes this text as a service provider under its own terms:</p>
       <ul>
-        <li>API inputs and outputs are deleted from Anthropic's systems <strong>within 30 days</strong>;</li>
-        <li>content flagged by Anthropic's safety systems as a possible usage-policy violation is kept longer (<strong>up to 2 years</strong>) to prevent misuse;</li>
-        <li>Anthropic <strong>does not train its models on API data</strong>.</li>
+        <li>API inputs and outputs are normally deleted from Anthropic's systems <strong>within 30 days</strong>;</li>
+        <li>content flagged by Anthropic's safety systems as a possible usage-policy violation is kept longer (<strong>up to 2 years</strong>; safety classification scores up to 7 years) to prevent misuse;</li>
+        <li>under its commercial terms, Anthropic <strong>does not train its models on API data by default</strong>.</li>
       </ul>
       <p>Sources: <a href="https://privacy.claude.com/en/articles/7996866">How long do you store my organization's data?</a>, <a href="https://privacy.claude.com/en/articles/7996868">Is my data used for model training?</a>, <a href="https://www.anthropic.com/legal/privacy">Anthropic's privacy policy</a>.</p>
-      <p>At the start of every conversation the app tells your child that it is an AI, not a person. AI answers can be wrong; we suggest using it together with your child.</p>
+      <p>The first time it is used, the app tells your child that it is an AI, not a person; the conversation is always labelled "AI". "Report a problem" saves that answer on the device, and a parent can send it to us from Settings. AI answers can be wrong; we suggest using it together with your child.</p>
 
       <h2>4. What we don't do</h2>
       <ul>
@@ -136,23 +154,23 @@
       <h2>5. Children</h2>
       <p>LingoWoods is a reading app for children, but it is not in the App Store Kids Category.</p>
       <ul>
-        <li><strong>Parental consent:</strong> the only online feature, AI questions, is off by default. It turns on only after a parent passes the parental gate, reads the consent screen and taps "Agree". A parent can turn it off at any time.</li>
-        <li><strong>Minimal data:</strong> only the question text and story sentences are sent, with personal details removed on the device first. No audio, name, Apple ID, advertising ID or device ID is sent.</li>
+        <li><strong>Parental consent:</strong> AI questions are off by default. It turns on only after a parent passes the parental gate, reads the consent screen and taps "Agree". A parent can turn it off at any time.</li>
+        <li><strong>Minimal data:</strong> only the text needed to answer is sent, after the app tries to remove personal details. No audio goes to Anthropic, and no Apple ID, advertising ID or device ID is attached.</li>
         <li><strong>No account:</strong> we don't ask anyone to sign up and we store no data about any child, so there is no profile that could be linked to a child.</li>
-        <li><strong>Deletion:</strong> records on the device can be erased in Settings or by deleting the app. To ask us for help with deletion, or about content Anthropic may still hold, email <a href="mailto:luchuangdutch@gmail.com">luchuangdutch@gmail.com</a>.</li>
+        <li><strong>Deletion:</strong> records on the device can be erased in Settings, as described in section 1. To ask us for help with deletion, or about content Anthropic may still hold, email <a href="mailto:luchuangdutch@gmail.com">luchuangdutch@gmail.com</a>.</li>
       </ul>
-      <p>This is how we meet the children's-data requirements of the US Children's Online Privacy Protection Act (COPPA) and the EU General Data Protection Regulation (GDPR): in the US a parent must consent before a child under 13 uses AI questions; in the Netherlands, before a child under 16 does.</p>
+      <p>We designed these practices with the US Children's Online Privacy Protection Act (COPPA) and the EU General Data Protection Regulation (GDPR) in mind. The parental gate is a maths question and does not verify identity; please keep the device and its settings under your control.</p>
 
       <h2>6. Your choices</h2>
       <ul>
-        <li>Turn off AI questions in Settings (sending stops immediately).</li>
-        <li>Erase all records in Settings, or delete the app.</li>
+        <li>Turn off AI questions in Settings (nothing new is sent after that).</li>
+        <li>Erase records in Settings, or delete the app.</li>
         <li>Turn off iCloud sync on the device.</li>
         <li>Email us with any question or request.</li>
       </ul>
 
       <h2>7. Changes</h2>
-      <p>When this policy changes we will update the effective date on this page and tell you in the app about significant changes.</p>
+      <p>When this policy changes we will update the effective date on this page. If what the AI sends changes, the app asks for consent again.</p>
 
       <h2>8. Contact</h2>
       <p>Operator (data controller): Chuang Lu (individual developer), publisher of LingoWoods / 语林<br>Email: <a href="mailto:luchuangdutch@gmail.com">luchuangdutch@gmail.com</a> (for privacy questions, deletion requests and problems with AI answers; we usually reply within 3 business days)</p>
